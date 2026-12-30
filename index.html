@@ -214,6 +214,9 @@
       </div>
 
       <button type="submit">Salvar Entrevista</button>
+      <button type="button" id="btn-sync" style="width:100%;margin-top:10px;padding:12px;background:#10b981;color:#fff;border:none;border-radius:10px;font-size:0.95rem;font-weight:700;cursor:pointer;">
+  Sincronizar com a Planilha
+</button>
       <div id="msg"></div>
     </form>
   </div>
@@ -264,6 +267,35 @@
       inicioEntrevista = Date.now();
       setTimeout(() => (document.getElementById("msg").textContent = ""), 3000);
     });
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzSC3HaxjprsLlnH7-hyvLy4G7y-x-6Aq2jYnS5GoudM8XKebzIdQHDLqFr_G-xYMxC/exec";
+
+document.getElementById("btn-sync").addEventListener("click", async () => {
+  const lista = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  if (!lista.length) {
+    document.getElementById("msg").textContent = "ℹ️ Nenhuma entrevista pendente para enviar.";
+    return;
+  }
+  const btn = document.getElementById("btn-sync");
+  btn.textContent = "Enviando...";
+  btn.disabled = true;
+
+  try {
+    await fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(lista)
+    });
+    localStorage.removeItem(STORAGE_KEY);
+    atualizarContador();
+    document.getElementById("msg").textContent = `✅ ${lista.length} entrevista(s) enviada(s) para a planilha!`;
+  } catch (err) {
+    document.getElementById("msg").textContent = "❌ Sem conexão. As entrevistas continuam salvas no aparelho.";
+  } finally {
+    btn.textContent = "Sincronizar com a Planilha";
+    btn.disabled = false;
+  }
+});
   </script>
 </body>
 </html>
