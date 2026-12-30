@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Morina • Coleta de Campo (Duque Bacelar-MA)</title>
+  <title>Moriá Pesquisas • Coleta de Campo (Duque Bacelar-MA)</title>
   <style>
     :root {
       --primary: #1d4ed8;
@@ -17,7 +17,7 @@
     }
     * { box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .container { max-width: 640px; margin: 0 auto; }
+    .container { max-width: 640px; margin: 0 auto; padding-bottom: 32px; }
     header {
       background: var(--primary); color: #fff; padding: 18px 20px;
       border-radius: 12px; margin-bottom: 16px;
@@ -43,22 +43,28 @@
     .radio-option:has(input:checked) {
       border-color: var(--primary); background: #eff6ff; font-weight: 600;
     }
-    button[type="submit"] {
+    .btn-save {
       width: 100%; padding: 14px; background: var(--primary); color: #fff;
       border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer;
     }
-    button[type="submit"]:hover { background: var(--primary-hover); }
+    .btn-save:hover { background: var(--primary-hover); }
+    .btn-sync {
+      width: 100%; margin-top: 10px; padding: 13px; background: #10b981; color: #fff;
+      border: none; border-radius: 10px; font-size: 0.95rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-sync:hover { background: #059669; }
+    .btn-sync:disabled { opacity: 0.65; cursor: not-allowed; }
     .status-bar {
       display: flex; justify-content: space-between; align-items: center;
       font-size: 0.85rem; color: var(--muted); margin-bottom: 10px;
     }
-    #msg { margin-top: 12px; text-align: center; font-weight: 600; color: var(--success); }
+    #msg { margin-top: 12px; text-align: center; font-weight: 600; color: var(--success); min-height: 22px; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>Morina • Pesquisa Duque Bacelar-MA</h1>
+      <h1>Moriá Pesquisas • Duque Bacelar-MA</h1>
       <p>Intenções de Voto • Sondagem Interna (Modo Offline + GPS)</p>
     </header>
 
@@ -213,18 +219,19 @@
         </div>
       </div>
 
-      <button type="submit">Salvar Entrevista</button>
-      <button type="button" id="btn-sync" style="width:100%;margin-top:10px;padding:12px;background:#10b981;color:#fff;border:none;border-radius:10px;font-size:0.95rem;font-weight:700;cursor:pointer;">
-  Sincronizar com a Planilha
-</button>
-      <div id="msg"></div>
+      <button type="submit" class="btn-save">Salvar Entrevista</button>
     </form>
+
+    <!-- Botão fora do form para funcionar mesmo com a pesquisa vazia -->
+    <button type="button" id="btn-sync" class="btn-sync">Sincronizar com a Planilha</button>
+    <div id="msg"></div>
   </div>
 
   <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzSC3HaxjprsLlnH7-hyvLy4G7y-x-6Aq2jYnS5GoudM8XKebzIdQHDLqFr_G-xYMxC/exec";
+    const STORAGE_KEY = "morina_duque_bacelar_2026";
     let inicioEntrevista = Date.now();
     let gpsLat = "", gpsLng = "";
-    const STORAGE_KEY = "morina_duque_bacelar_2026";
 
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
@@ -267,35 +274,35 @@
       inicioEntrevista = Date.now();
       setTimeout(() => (document.getElementById("msg").textContent = ""), 3000);
     });
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzSC3HaxjprsLlnH7-hyvLy4G7y-x-6Aq2jYnS5GoudM8XKebzIdQHDLqFr_G-xYMxC/exec";
 
-document.getElementById("btn-sync").addEventListener("click", async () => {
-  const lista = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-  if (!lista.length) {
-    document.getElementById("msg").textContent = "ℹ️ Nenhuma entrevista pendente para enviar.";
-    return;
-  }
-  const btn = document.getElementById("btn-sync");
-  btn.textContent = "Enviando...";
-  btn.disabled = true;
+    document.getElementById("btn-sync").addEventListener("click", async () => {
+      const lista = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (!lista.length) {
+        document.getElementById("msg").textContent = "ℹ️ Nenhuma entrevista pendente para enviar.";
+        return;
+      }
 
-  try {
-    await fetch(SCRIPT_URL, {
-  method: "POST",
-  mode: "no-cors",
-  headers: { "Content-Type": "text/plain;charset=utf-8" },
-  body: JSON.stringify(lista)
-});
-    localStorage.removeItem(STORAGE_KEY);
-    atualizarContador();
-    document.getElementById("msg").textContent = `✅ ${lista.length} entrevista(s) enviada(s) para a planilha!`;
-  } catch (err) {
-    document.getElementById("msg").textContent = "❌ Sem conexão. As entrevistas continuam salvas no aparelho.";
-  } finally {
-    btn.textContent = "Sincronizar com a Planilha";
-    btn.disabled = false;
-  }
-});
+      const btn = document.getElementById("btn-sync");
+      btn.textContent = "Enviando...";
+      btn.disabled = true;
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(lista)
+        });
+        localStorage.removeItem(STORAGE_KEY);
+        atualizarContador();
+        document.getElementById("msg").textContent = `✅ ${lista.length} entrevista(s) enviada(s) para a planilha!`;
+      } catch (err) {
+        document.getElementById("msg").textContent = "❌ Sem conexão. As entrevistas continuam salvas no aparelho.";
+      } finally {
+        btn.textContent = "Sincronizar com a Planilha";
+        btn.disabled = false;
+      }
+    });
   </script>
 </body>
 </html>
