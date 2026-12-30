@@ -3,57 +3,108 @@
   "municipio": "Duque Bacelar - MA",
   "resumo": {
     "total_coletado": 4,
-    "entrevistas_validas": 0,
-    "entrevistas_suspeitas": 4,
-    "taxa_validacao_pct": 0.0
+    "entrevistas_validas": 4,
+    "entrevistas_suspeitas": 0,
+    "taxa_validacao_pct": 100.0
   },
   "distribuicoes": {
     "q1_comunicacao": {
       "titulo": "Meio de Comunicação (Q1)",
-      "dados": []
+      "dados": [
+        {
+          "opcao": "Instagram/Facebook",
+          "qtd": 4,
+          "pct": 100.0
+        }
+      ]
     },
     "q2_preferencia_genero": {
       "titulo": "Preferência de Gênero (Q2)",
-      "dados": []
+      "dados": [
+        {
+          "opcao": "Tanto faz",
+          "qtd": 4,
+          "pct": 100.0
+        }
+      ]
     },
     "q3_mulher_destaque": {
       "titulo": "Destaque Político Feminino (Q3)",
-      "dados": []
+      "dados": [
+        {
+          "opcao": "Maísa Bularmaqui",
+          "qtd": 4,
+          "pct": 100.0
+        }
+      ]
     },
     "q4_virtude": {
       "titulo": "Principal Virtude (Q4)",
-      "dados": []
+      "dados": [
+        {
+          "opcao": "Ser honesto",
+          "qtd": 4,
+          "pct": 100.0
+        }
+      ]
     },
     "q5_qualidade_vida": {
       "titulo": "Qualidade de Vida (Q5)",
-      "dados": []
+      "dados": [
+        {
+          "opcao": "Boa",
+          "qtd": 4,
+          "pct": 100.0
+        }
+      ]
     },
     "q6_continuidade": {
       "titulo": "Continuidade do Atual Prefeito (Q6)",
-      "dados": []
+      "dados": [
+        {
+          "opcao": "Sim",
+          "qtd": 4,
+          "pct": 100.0
+        }
+      ]
     },
     "voto_estimulado": {
       "titulo": "Voto Estimulado (Q9)",
-      "dados": []
+      "dados": [
+        {
+          "opcao": "Rakel Rego",
+          "qtd": 4,
+          "pct": 100.0
+        }
+      ]
     },
     "rejeicao": {
       "titulo": "Rejeição (Q10)",
-      "dados": []
+      "dados": [
+        {
+          "opcao": "Vinícius Alencar",
+          "qtd": 4,
+          "pct": 100.0
+        }
+      ]
     }
   },
   "abertas": {
-    "q7_problema": [],
-    "q8_espontanea": []
-  },
-  "auditoria": {
-    "ranking_anomalias": [
+    "q7_problema": [
       {
-        "pesquisador_id": "P-001",
-        "entrevistas_suspeitas": 4,
-        "total_coletado": 4,
-        "taxa_anomalia_pct": 100.0
+        "texto": "Saúde",
+        "qtd": 4
       }
     ],
+    "q8_espontanea": [
+      {
+        "texto": "Maísa Bularmaqui",
+        "qtd": 4
+      }
+    ]
+  },
+  "auditoria": {
+    "ranking_anomalias": [],
     "pontos_gps": []
   }
 }
