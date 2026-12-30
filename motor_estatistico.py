@@ -131,6 +131,7 @@ def main():
             "ranking_anomalias": ranking_anomalias,
             "pontos_gps": pontos_gps,
         },
+        "registros_validos": validos,
     }
 
     ARQUIVO_SAIDA.write_text(
