@@ -2,8 +2,8 @@
   "cliente": "Moriá Pesquisas",
   "municipio": "Duque Bacelar - MA",
   "resumo": {
-    "total_coletado": 4,
-    "entrevistas_validas": 4,
+    "total_coletado": 24,
+    "entrevistas_validas": 24,
     "entrevistas_suspeitas": 0,
     "taxa_validacao_pct": 100.0
   },
@@ -13,8 +13,28 @@
       "dados": [
         {
           "opcao": "Instagram/Facebook",
-          "qtd": 4,
-          "pct": 100.0
+          "qtd": 10,
+          "pct": 41.7
+        },
+        {
+          "opcao": "Grupos de WhatsApp",
+          "qtd": 6,
+          "pct": 25.0
+        },
+        {
+          "opcao": "Rádio",
+          "qtd": 3,
+          "pct": 12.5
+        },
+        {
+          "opcao": "TV",
+          "qtd": 3,
+          "pct": 12.5
+        },
+        {
+          "opcao": "Conversas de rua",
+          "qtd": 2,
+          "pct": 8.3
         }
       ]
     },
@@ -23,8 +43,18 @@
       "dados": [
         {
           "opcao": "Tanto faz",
-          "qtd": 4,
-          "pct": 100.0
+          "qtd": 12,
+          "pct": 50.0
+        },
+        {
+          "opcao": "Uma mulher",
+          "qtd": 7,
+          "pct": 29.2
+        },
+        {
+          "opcao": "Um homem",
+          "qtd": 5,
+          "pct": 20.8
         }
       ]
     },
@@ -33,8 +63,28 @@
       "dados": [
         {
           "opcao": "Maísa Bularmaqui",
+          "qtd": 8,
+          "pct": 33.3
+        },
+        {
+          "opcao": "Rakel Rego",
+          "qtd": 6,
+          "pct": 25.0
+        },
+        {
+          "opcao": "Valdirene Bandeira",
           "qtd": 4,
-          "pct": 100.0
+          "pct": 16.7
+        },
+        {
+          "opcao": "Vanessa Aguiar",
+          "qtd": 4,
+          "pct": 16.7
+        },
+        {
+          "opcao": "Não sabe/Não Opina",
+          "qtd": 2,
+          "pct": 8.3
         }
       ]
     },
@@ -43,8 +93,23 @@
       "dados": [
         {
           "opcao": "Ser honesto",
+          "qtd": 11,
+          "pct": 45.8
+        },
+        {
+          "opcao": "Ser presente na cidade e no dia a dia",
+          "qtd": 6,
+          "pct": 25.0
+        },
+        {
+          "opcao": "Ter experiência política",
           "qtd": 4,
-          "pct": 100.0
+          "pct": 16.7
+        },
+        {
+          "opcao": "Ser filho de Duque Bacelar",
+          "qtd": 3,
+          "pct": 12.5
         }
       ]
     },
@@ -53,8 +118,13 @@
       "dados": [
         {
           "opcao": "Boa",
-          "qtd": 4,
-          "pct": 100.0
+          "qtd": 16,
+          "pct": 66.7
+        },
+        {
+          "opcao": "Ruim",
+          "qtd": 8,
+          "pct": 33.3
         }
       ]
     },
@@ -63,8 +133,18 @@
       "dados": [
         {
           "opcao": "Sim",
-          "qtd": 4,
-          "pct": 100.0
+          "qtd": 15,
+          "pct": 62.5
+        },
+        {
+          "opcao": "Não, quero mudança",
+          "qtd": 8,
+          "pct": 33.3
+        },
+        {
+          "opcao": "Não sabe/Não Opina",
+          "qtd": 1,
+          "pct": 4.2
         }
       ]
     },
@@ -73,8 +153,43 @@
       "dados": [
         {
           "opcao": "Rakel Rego",
+          "qtd": 8,
+          "pct": 33.3
+        },
+        {
+          "opcao": "Fernando da Idalice",
           "qtd": 4,
-          "pct": 100.0
+          "pct": 16.7
+        },
+        {
+          "opcao": "Léo Jaime",
+          "qtd": 3,
+          "pct": 12.5
+        },
+        {
+          "opcao": "Vanessa Aguiar",
+          "qtd": 2,
+          "pct": 8.3
+        },
+        {
+          "opcao": "Vinícius Alencar",
+          "qtd": 2,
+          "pct": 8.3
+        },
+        {
+          "opcao": "Raimundinho",
+          "qtd": 2,
+          "pct": 8.3
+        },
+        {
+          "opcao": "Valdirene Bandeira",
+          "qtd": 2,
+          "pct": 8.3
+        },
+        {
+          "opcao": "Não sabe/Não Opina",
+          "qtd": 1,
+          "pct": 4.2
         }
       ]
     },
@@ -83,8 +198,43 @@
       "dados": [
         {
           "opcao": "Vinícius Alencar",
+          "qtd": 8,
+          "pct": 33.3
+        },
+        {
+          "opcao": "Léo Jaime",
           "qtd": 4,
-          "pct": 100.0
+          "pct": 16.7
+        },
+        {
+          "opcao": "Raimundinho",
+          "qtd": 3,
+          "pct": 12.5
+        },
+        {
+          "opcao": "Fernando da Idalice",
+          "qtd": 3,
+          "pct": 12.5
+        },
+        {
+          "opcao": "Valdirene Bandeira",
+          "qtd": 2,
+          "pct": 8.3
+        },
+        {
+          "opcao": "Rakel Rego",
+          "qtd": 2,
+          "pct": 8.3
+        },
+        {
+          "opcao": "Vanessa Aguiar",
+          "qtd": 1,
+          "pct": 4.2
+        },
+        {
+          "opcao": "Não sabe/Não Opina",
+          "qtd": 1,
+          "pct": 4.2
         }
       ]
     }
@@ -93,18 +243,235 @@
     "q7_problema": [
       {
         "texto": "Saúde",
-        "qtd": 4
+        "qtd": 10
+      },
+      {
+        "texto": "Emprego",
+        "qtd": 3
+      },
+      {
+        "texto": "Estradas",
+        "qtd": 3
+      },
+      {
+        "texto": "Educação",
+        "qtd": 3
+      },
+      {
+        "texto": "Água",
+        "qtd": 2
+      },
+      {
+        "texto": "Lazer",
+        "qtd": 2
+      },
+      {
+        "texto": "Segurança",
+        "qtd": 1
       }
     ],
     "q8_espontanea": [
       {
         "texto": "Maísa Bularmaqui",
         "qtd": 4
+      },
+      {
+        "texto": "Rakel Rego",
+        "qtd": 4
+      },
+      {
+        "texto": "Fernando da Idalice",
+        "qtd": 3
+      },
+      {
+        "texto": "Léo Jaime",
+        "qtd": 3
+      },
+      {
+        "texto": "Vanessa Aguiar",
+        "qtd": 2
+      },
+      {
+        "texto": "Vinícius Alencar",
+        "qtd": 2
+      },
+      {
+        "texto": "Raimundinho",
+        "qtd": 2
+      },
+      {
+        "texto": "Valdirene Bandeira",
+        "qtd": 2
+      },
+      {
+        "texto": "Não sabe/Não Opina",
+        "qtd": 2
       }
     ]
   },
   "auditoria": {
     "ranking_anomalias": [],
-    "pontos_gps": []
+    "pontos_gps": [
+      {
+        "lat": -41.552,
+        "lng": -429.445,
+        "pesquisador": "P-001",
+        "duracao": 65,
+        "regiao": "Centro",
+        "suspeita": false
+      },
+      {
+        "lat": -41.541,
+        "lng": -429.428,
+        "pesquisador": "P-001",
+        "duracao": 72,
+        "regiao": "Centro",
+        "suspeita": false
+      },
+      {
+        "lat": -41.583,
+        "lng": -429.481,
+        "pesquisador": "P-002",
+        "duracao": 88,
+        "regiao": "Vila Nova",
+        "suspeita": false
+      },
+      {
+        "lat": -41.57,
+        "lng": -429.462,
+        "pesquisador": "P-002",
+        "duracao": 95,
+        "regiao": "Vila Nova",
+        "suspeita": false
+      },
+      {
+        "lat": -41.518,
+        "lng": -429.41,
+        "pesquisador": "P-001",
+        "duracao": 54,
+        "regiao": "Fátima",
+        "suspeita": false
+      },
+      {
+        "lat": -41.612,
+        "lng": -429.504,
+        "pesquisador": "P-003",
+        "duracao": 110,
+        "regiao": "Pindaíba",
+        "suspeita": false
+      },
+      {
+        "lat": -41.601,
+        "lng": -429.491,
+        "pesquisador": "P-003",
+        "duracao": 79,
+        "regiao": "Pindaíba",
+        "suspeita": false
+      },
+      {
+        "lat": -41.534,
+        "lng": -429.475,
+        "pesquisador": "P-002",
+        "duracao": 62,
+        "regiao": "Alto Alegre",
+        "suspeita": false
+      },
+      {
+        "lat": -41.56,
+        "lng": -429.432,
+        "pesquisador": "P-001",
+        "duracao": 84,
+        "regiao": "Centro",
+        "suspeita": false
+      },
+      {
+        "lat": -41.595,
+        "lng": -429.45,
+        "pesquisador": "P-003",
+        "duracao": 91,
+        "regiao": "São José",
+        "suspeita": false
+      },
+      {
+        "lat": -41.548,
+        "lng": -429.459,
+        "pesquisador": "P-001",
+        "duracao": 70,
+        "regiao": "Centro",
+        "suspeita": false
+      },
+      {
+        "lat": -41.578,
+        "lng": -429.472,
+        "pesquisador": "P-002",
+        "duracao": 58,
+        "regiao": "Vila Nova",
+        "suspeita": false
+      },
+      {
+        "lat": -41.525,
+        "lng": -429.421,
+        "pesquisador": "P-003",
+        "duracao": 103,
+        "regiao": "Fátima",
+        "suspeita": false
+      },
+      {
+        "lat": -41.529,
+        "lng": -429.468,
+        "pesquisador": "P-001",
+        "duracao": 66,
+        "regiao": "Alto Alegre",
+        "suspeita": false
+      },
+      {
+        "lat": -41.555,
+        "lng": -429.439,
+        "pesquisador": "P-002",
+        "duracao": 97,
+        "regiao": "Centro",
+        "suspeita": false
+      },
+      {
+        "lat": -41.588,
+        "lng": -429.442,
+        "pesquisador": "P-003",
+        "duracao": 74,
+        "regiao": "São José",
+        "suspeita": false
+      },
+      {
+        "lat": -41.608,
+        "lng": -429.512,
+        "pesquisador": "P-001",
+        "duracao": 81,
+        "regiao": "Pindaíba",
+        "suspeita": false
+      },
+      {
+        "lat": -41.512,
+        "lng": -429.417,
+        "pesquisador": "P-002",
+        "duracao": 68,
+        "regiao": "Fátima",
+        "suspeita": false
+      },
+      {
+        "lat": -41.563,
+        "lng": -429.451,
+        "pesquisador": "P-003",
+        "duracao": 25,
+        "regiao": "Centro",
+        "suspeita": false
+      },
+      {
+        "lat": -41.574,
+        "lng": -429.488,
+        "pesquisador": "P-001",
+        "duracao": 18,
+        "regiao": "Vila Nova",
+        "suspeita": false
+      }
+    ]
   }
 }
