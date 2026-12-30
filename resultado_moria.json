@@ -1,0 +1,52 @@
+{
+  "cliente": "Moriá Pesquisas",
+  "municipio": "Duque Bacelar - MA",
+  "resumo": {
+    "total_coletado": 0,
+    "entrevistas_validas": 0,
+    "entrevistas_suspeitas": 0,
+    "taxa_validacao_pct": 0.0
+  },
+  "distribuicoes": {
+    "q1_comunicacao": {
+      "titulo": "Meio de Comunicação (Q1)",
+      "dados": []
+    },
+    "q2_preferencia_genero": {
+      "titulo": "Preferência de Gênero (Q2)",
+      "dados": []
+    },
+    "q3_mulher_destaque": {
+      "titulo": "Destaque Político Feminino (Q3)",
+      "dados": []
+    },
+    "q4_virtude": {
+      "titulo": "Principal Virtude (Q4)",
+      "dados": []
+    },
+    "q5_qualidade_vida": {
+      "titulo": "Qualidade de Vida (Q5)",
+      "dados": []
+    },
+    "q6_continuidade": {
+      "titulo": "Continuidade do Atual Prefeito (Q6)",
+      "dados": []
+    },
+    "voto_estimulado": {
+      "titulo": "Voto Estimulado (Q9)",
+      "dados": []
+    },
+    "rejeicao": {
+      "titulo": "Rejeição (Q10)",
+      "dados": []
+    }
+  },
+  "abertas": {
+    "q7_problema": [],
+    "q8_espontanea": []
+  },
+  "auditoria": {
+    "ranking_anomalias": [],
+    "pontos_gps": []
+  }
+}
