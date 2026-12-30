@@ -2,9 +2,9 @@
   "cliente": "Moriá Pesquisas",
   "municipio": "Duque Bacelar - MA",
   "resumo": {
-    "total_coletado": 0,
+    "total_coletado": 4,
     "entrevistas_validas": 0,
-    "entrevistas_suspeitas": 0,
+    "entrevistas_suspeitas": 4,
     "taxa_validacao_pct": 0.0
   },
   "distribuicoes": {
@@ -46,7 +46,14 @@
     "q8_espontanea": []
   },
   "auditoria": {
-    "ranking_anomalias": [],
+    "ranking_anomalias": [
+      {
+        "pesquisador_id": "P-001",
+        "entrevistas_suspeitas": 4,
+        "total_coletado": 4,
+        "taxa_anomalia_pct": 100.0
+      }
+    ],
     "pontos_gps": []
   }
 }
