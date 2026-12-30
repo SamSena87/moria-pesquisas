@@ -1,0 +1,38 @@
+name: Atualizar Moria Pesquisas
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/30 * * * *' # Atualiza automaticamente a cada 30 minutos
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Baixar entrevistas do Google Sheets
+        run: |
+          curl -L -sS "https://docs.google.com/spreadsheets/d/e/2PACX-1vTj40_fWUFcOdbtJ0T9l-BkDmxk-ZShZdMt1INFcGb6_Axk-iYD-CFKfJofmPFt2Q2t88-hNENJ9gQg/pub?gid=0&single=true&output=csv" -o dados_sheets.csv
+          echo "Linhas baixadas:"
+          wc -l dados_sheets.csv
+
+      - name: Executar motor estatístico
+        run: python motor_estatistico.py
+
+      - name: Salvar resultado_moria.json no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add resultado_moria.json
+          git diff --cached --quiet || git commit -m "Atualiza resultado_moria.json automaticamente"
+          git push
