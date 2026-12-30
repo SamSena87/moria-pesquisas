@@ -5,7 +5,7 @@ from pathlib import Path
 
 ARQUIVO_CSV = Path("dados_sheets.csv")
 ARQUIVO_SAIDA = Path("resultado_moria.json")
-TEMPO_MINIMO_SEGUNDOS = 45
+TEMPO_MINIMO_SEGUNDOS = 1
 
 COLUNAS_DISTRIBUICAO = {
     "q1_comunicacao": "Meio de Comunicação (Q1)",
