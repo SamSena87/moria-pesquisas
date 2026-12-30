@@ -28,6 +28,11 @@
     }
     header h1 { margin: 0; font-size: 1.4rem; }
     header p { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .header-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    select#filtro-bairro {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 8px; font-size: 0.9rem; cursor: pointer;
+    }
     .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 20px; }
     .kpi-card {
       background: var(--card); border: 1px solid var(--border);
@@ -56,7 +61,12 @@
         <h1>Moriá Pesquisas • Duque Bacelar-MA</h1>
         <p>Painel Executivo Interno • Auditoria GPS + Tabulação Automática</p>
       </div>
-      <div id="status" style="color: var(--muted); font-size: 0.85rem;">Carregando dados...</div>
+      <div class="header-controls">
+        <select id="filtro-bairro">
+          <option value="">Todos os bairros / povoados</option>
+        </select>
+        <div id="status" style="color: var(--muted); font-size: 0.85rem;">Carregando dados...</div>
+      </div>
     </header>
 
     <div class="kpis">
@@ -104,89 +114,163 @@
   </div>
 
   <script>
+    const PERGUNTAS = [
+      ["voto_estimulado", "Voto Estimulado (Q9)"],
+      ["rejeicao", "Rejeição (Q10)"],
+      ["q6_continuidade", "Continuidade do Atual Prefeito (Q6)"],
+      ["q5_qualidade_vida", "Qualidade de Vida (Q5)"],
+      ["q1_comunicacao", "Meio de Comunicação (Q1)"],
+      ["q2_preferencia_genero", "Preferência de Gênero (Q2)"],
+      ["q3_mulher_destaque", "Destaque Político Feminino (Q3)"],
+      ["q4_virtude", "Principal Virtude (Q4)"]
+    ];
+
+    let dadosGlobais = null;
+    let charts = {};
+    let map = null;
+    let layerPontos = null;
+
+    function calcularDistribuicao(registros, campo) {
+      const total = registros.length;
+      if (!total) return [];
+      const cont = {};
+      registros.forEach(r => {
+        const val = (r[campo] || "Não informado").trim() || "Não informado";
+        cont[val] = (cont[val] || 0) + 1;
+      });
+      return Object.entries(cont)
+        .map(([opcao, qtd]) => ({ opcao, qtd, pct: Number(((qtd / total) * 100).toFixed(1)) }))
+        .sort((a, b) => b.qtd - a.qtd);
+    }
+
+    function agruparAbertas(registros, campo, limite = 15) {
+      const cont = {};
+      registros.forEach(r => {
+        const val = (r[campo] || "").trim();
+        if (val) cont[val] = (cont[val] || 0) + 1;
+      });
+      return Object.entries(cont)
+        .map(([texto, qtd]) => ({ texto, qtd }))
+        .sort((a, b) => b.qtd - a.qtd)
+        .slice(0, limite);
+    }
+
+    function renderizar(bairro) {
+      const validosBase = dadosGlobais.registros_validos || [];
+      const pontosBase = dadosGlobais.auditoria.pontos_gps || [];
+
+      const validos = bairro ? validosBase.filter(r => (r.regiao || "").trim() === bairro) : validosBase;
+      const pontos = bairro ? pontosBase.filter(p => (p.regiao || "").trim() === bairro) : pontosBase;
+
+      if (!bairro) {
+        document.getElementById("kpi-total").textContent = dadosGlobais.resumo.total_coletado;
+        document.getElementById("kpi-validas").textContent = dadosGlobais.resumo.entrevistas_validas;
+        document.getElementById("kpi-suspeitas").textContent = dadosGlobais.resumo.entrevistas_suspeitas;
+        document.getElementById("kpi-taxa").textContent = dadosGlobais.resumo.taxa_validacao_pct + "%";
+      } else {
+        const susp = pontos.filter(p => p.suspeita).length;
+        const tot = validos.length + susp;
+        document.getElementById("kpi-total").textContent = tot;
+        document.getElementById("kpi-validas").textContent = validos.length;
+        document.getElementById("kpi-suspeitas").textContent = susp;
+        document.getElementById("kpi-taxa").textContent = tot ? ((validos.length / tot) * 100).toFixed(1) + "%" : "0%";
+      }
+
+      const grid = document.getElementById("graficos-grid");
+      Object.values(charts).forEach(c => c.destroy());
+      charts = {};
+      grid.innerHTML = "";
+
+      PERGUNTAS.forEach(([chave, titulo]) => {
+        const dist = validosBase.length
+          ? calcularDistribuicao(validos, chave)
+          : (dadosGlobais.distribuicoes[chave]?.dados || []);
+        if (!dist.length) return;
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `<h2>${titulo}</h2><canvas id="chart-${chave}"></canvas>`;
+        grid.appendChild(card);
+
+        const cor = chave === "rejeicao" ? "#ef4444" : (chave === "voto_estimulado" ? "#10b981" : "#3b82f6");
+        charts[chave] = new Chart(document.getElementById(`chart-${chave}`), {
+          type: "bar",
+          data: {
+            labels: dist.map(d => d.opcao),
+            datasets: [{ label: "%", data: dist.map(d => d.pct), backgroundColor: cor, borderRadius: 6 }]
+          },
+          options: {
+            indexAxis: "y",
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { max: 100, ticks: { color: "#94a3b8" }, grid: { color: "#334155" } },
+              y: { ticks: { color: "#e2e8f0" }, grid: { display: false } }
+            }
+          }
+        });
+      });
+
+      const q7 = validosBase.length ? agruparAbertas(validos, "q7_problema") : (dadosGlobais.abertas.q7_problema || []);
+      const q8 = validosBase.length ? agruparAbertas(validos, "q8_espontanea") : (dadosGlobais.abertas.q8_espontanea || []);
+
+      const preencherTabela = (id, lista) => {
+        document.getElementById(id).innerHTML = (lista || []).map(item =>
+          `<tr><td>${item.texto}</td><td>${item.qtd}</td></tr>`
+        ).join("") || `<tr><td colspan="2" style="color:var(--muted)">Sem registros</td></tr>`;
+      };
+      preencherTabela("tabela-q7", q7);
+      preencherTabela("tabela-q8", q8);
+
+      layerPontos.clearLayers();
+      pontos.forEach(p => {
+        L.circleMarker([p.lat, p.lng], {
+          radius: 7,
+          color: p.suspeita ? "#ef4444" : "#10b981",
+          fillOpacity: 0.85
+        })
+        .bindPopup(
+          `<b>Pesquisador:</b> ${p.pesquisador}<br>` +
+          `<b>Bairro/Povoado:</b> ${p.regiao}<br>` +
+          `<b>Duração:</b> ${p.duracao}s<br>` +
+          `<b>Status:</b> ${p.suspeita ? "SUSPEITA" : "Válida"}`
+        )
+        .addTo(layerPontos);
+      });
+      if (pontos.length > 0) {
+        map.fitBounds(pontos.map(p => [p.lat, p.lng]), { padding: [30, 30] });
+      }
+    }
+
     async function carregarDashboard() {
       try {
         const res = await fetch("./resultado_moria.json?t=" + Date.now());
         if (!res.ok) throw new Error("JSON ainda não gerado");
-        const data = await res.json();
-
+        dadosGlobais = await res.json();
         document.getElementById("status").textContent = "Base atualizada";
-        document.getElementById("kpi-total").textContent = data.resumo.total_coletado;
-        document.getElementById("kpi-validas").textContent = data.resumo.entrevistas_validas;
-        document.getElementById("kpi-suspeitas").textContent = data.resumo.entrevistas_suspeitas;
-        document.getElementById("kpi-taxa").textContent = data.resumo.taxa_validacao_pct + "%";
 
-        const grid = document.getElementById("graficos-grid");
-        grid.innerHTML = "";
-        const ordem = [
-          "voto_estimulado", "rejeicao", "q6_continuidade", "q5_qualidade_vida",
-          "q1_comunicacao", "q2_preferencia_genero", "q3_mulher_destaque", "q4_virtude"
-        ];
-
-        ordem.forEach(chave => {
-          const bloco = data.distribuicoes[chave];
-          if (!bloco || !bloco.dados.length) return;
-          const card = document.createElement("div");
-          card.className = "card";
-          card.innerHTML = `<h2>${bloco.titulo}</h2><canvas id="chart-${chave}"></canvas>`;
-          grid.appendChild(card);
-
-          const cor = chave === "rejeicao" ? "#ef4444" : (chave === "voto_estimulado" ? "#10b981" : "#3b82f6");
-          new Chart(document.getElementById(`chart-${chave}`), {
-            type: "bar",
-            data: {
-              labels: bloco.dados.map(d => d.opcao),
-              datasets: [{
-                label: "%",
-                data: bloco.dados.map(d => d.pct),
-                backgroundColor: cor,
-                borderRadius: 6
-              }]
-            },
-            options: {
-              indexAxis: "y",
-              responsive: true,
-              plugins: { legend: { display: false } },
-              scales: {
-                x: { max: 100, ticks: { color: "#94a3b8" }, grid: { color: "#334155" } },
-                y: { ticks: { color: "#e2e8f0" }, grid: { display: false } }
-              }
-            }
-          });
-        });
-
-        const preencherTabela = (id, lista) => {
-          const tbody = document.getElementById(id);
-          tbody.innerHTML = (lista || []).map(item =>
-            `<tr><td>${item.texto}</td><td>${item.qtd}</td></tr>`
-          ).join("") || `<tr><td colspan="2" style="color:var(--muted)">Sem registros ainda</td></tr>`;
-        };
-        preencherTabela("tabela-q7", data.abertas.q7_problema);
-        preencherTabela("tabela-q8", data.abertas.q8_espontanea);
-
-        const map = L.map("map").setView([-4.155, -42.944], 12);
+        map = L.map("map").setView([-4.155, -42.944], 12);
         L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
           attribution: "&copy; OpenStreetMap"
         }).addTo(map);
+        layerPontos = L.layerGroup().addTo(map);
 
-        const pontos = data.auditoria.pontos_gps || [];
-        pontos.forEach(p => {
-          L.circleMarker([p.lat, p.lng], {
-            radius: 7,
-            color: p.suspeita ? "#ef4444" : "#10b981",
-            fillOpacity: 0.85
-          })
-          .bindPopup(
-            `<b>Pesquisador:</b> ${p.pesquisador}<br>` +
-            `<b>Bairro/Povoado:</b> ${p.regiao}<br>` +
-            `<b>Duração:</b> ${p.duracao}s<br>` +
-            `<b>Status:</b> ${p.suspeita ? "SUSPEITA" : "Válida"}`
-          )
-          .addTo(map);
+        const bairros = [...new Set(
+          (dadosGlobais.registros_validos || dadosGlobais.auditoria.pontos_gps || [])
+            .map(item => (item.regiao || "").trim())
+            .filter(Boolean)
+        )].sort();
+
+        const select = document.getElementById("filtro-bairro");
+        bairros.forEach(b => {
+          const opt = document.createElement("option");
+          opt.value = b;
+          opt.textContent = b;
+          select.appendChild(opt);
         });
-        if (pontos.length > 0) {
-          map.fitBounds(pontos.map(p => [p.lat, p.lng]), { padding: [30, 30] });
-        }
+        select.addEventListener("change", e => renderizar(e.target.value));
+
+        renderizar("");
       } catch (err) {
         document.getElementById("status").textContent = "Aguardando primeira execução da Action.";
       }
