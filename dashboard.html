@@ -1,1 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moriá Pesquisas • Dashboard Duque Bacelar-MA</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --primary: #3b82f6;
+      --accent: #10b981;
+      --danger: #ef4444;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 20px;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    header h1 { margin: 0; font-size: 1.4rem; }
+    header p { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .kpi-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px;
+    }
+    .kpi-label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 1.8rem; font-weight: 700; margin-top: 6px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px;
+    }
+    .card h2 { font-size: 1rem; margin: 0 0 12px; color: #e2e8f0; }
+    #map { height: 340px; border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; }
+    .badge-ok { color: var(--accent); font-weight: 600; }
+    .badge-err { color: var(--danger); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Moriá Pesquisas • Duque Bacelar-MA</h1>
+        <p>Painel Executivo Interno • Auditoria GPS + Tabulação Automática</p>
+      </div>
+      <div id="status" style="color: var(--muted); font-size: 0.85rem;">Carregando dados...</div>
+    </header>
 
+    <div class="kpis">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Coletado</div>
+        <div class="kpi-val" id="kpi-total">-</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Válidas (No Painel)</div>
+        <div class="kpi-val badge-ok" id="kpi-validas">-</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Suspeitas (&lt; 45s)</div>
+        <div class="kpi-val badge-err" id="kpi-suspeitas">-</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Taxa de Validação</div>
+        <div class="kpi-val" id="kpi-taxa">-</div>
+      </div>
+    </div>
+
+    <div id="graficos-grid" class="grid-2"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>7. Grandes Problemas Citados (Aberta)</h2>
+        <table>
+          <thead><tr><th>Resposta</th><th>Menções</th></tr></thead>
+          <tbody id="tabela-q7"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>8. Voto Espontâneo (Aberta)</h2>
+        <table>
+          <thead><tr><th>Nome Citado</th><th>Menções</th></tr></thead>
+          <tbody id="tabela-q8"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 20px;">
+      <h2>Mapa GPS de Auditoria de Campo (Verde = Válida | Vermelho = Suspeita)</h2>
+      <div id="map"></div>
+    </div>
+  </div>
+
+  <script>
+    async function carregarDashboard() {
+      try {
+        const res = await fetch("./resultado_moria.json?t=" + Date.now());
+        if (!res.ok) throw new Error("JSON ainda não gerado");
+        const data = await res.json();
+
+        document.getElementById("status").textContent = "Base atualizada";
+        document.getElementById("kpi-total").textContent = data.resumo.total_coletado;
+        document.getElementById("kpi-validas").textContent = data.resumo.entrevistas_validas;
+        document.getElementById("kpi-suspeitas").textContent = data.resumo.entrevistas_suspeitas;
+        document.getElementById("kpi-taxa").textContent = data.resumo.taxa_validacao_pct + "%";
+
+        const grid = document.getElementById("graficos-grid");
+        grid.innerHTML = "";
+        const ordem = [
+          "voto_estimulado", "rejeicao", "q6_continuidade", "q5_qualidade_vida",
+          "q1_comunicacao", "q2_preferencia_genero", "q3_mulher_destaque", "q4_virtude"
+        ];
+
+        ordem.forEach(chave => {
+          const bloco = data.distribuicoes[chave];
+          if (!bloco || !bloco.dados.length) return;
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `<h2>${bloco.titulo}</h2><canvas id="chart-${chave}"></canvas>`;
+          grid.appendChild(card);
+
+          const cor = chave === "rejeicao" ? "#ef4444" : (chave === "voto_estimulado" ? "#10b981" : "#3b82f6");
+          new Chart(document.getElementById(`chart-${chave}`), {
+            type: "bar",
+            data: {
+              labels: bloco.dados.map(d => d.opcao),
+              datasets: [{
+                label: "%",
+                data: bloco.dados.map(d => d.pct),
+                backgroundColor: cor,
+                borderRadius: 6
+              }]
+            },
+            options: {
+              indexAxis: "y",
+              responsive: true,
+              plugins: { legend: { display: false } },
+              scales: {
+                x: { max: 100, ticks: { color: "#94a3b8" }, grid: { color: "#334155" } },
+                y: { ticks: { color: "#e2e8f0" }, grid: { display: false } }
+              }
+            }
+          });
+        });
+
+        const preencherTabela = (id, lista) => {
+          const tbody = document.getElementById(id);
+          tbody.innerHTML = (lista || []).map(item =>
+            `<tr><td>${item.texto}</td><td>${item.qtd}</td></tr>`
+          ).join("") || `<tr><td colspan="2" style="color:var(--muted)">Sem registros ainda</td></tr>`;
+        };
+        preencherTabela("tabela-q7", data.abertas.q7_problema);
+        preencherTabela("tabela-q8", data.abertas.q8_espontanea);
+
+        const map = L.map("map").setView([-4.155, -42.944], 12);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: "&copy; OpenStreetMap"
+        }).addTo(map);
+
+        const pontos = data.auditoria.pontos_gps || [];
+        pontos.forEach(p => {
+          L.circleMarker([p.lat, p.lng], {
+            radius: 7,
+            color: p.suspeita ? "#ef4444" : "#10b981",
+            fillOpacity: 0.85
+          })
+          .bindPopup(
+            `<b>Pesquisador:</b> ${p.pesquisador}<br>` +
+            `<b>Bairro/Povoado:</b> ${p.regiao}<br>` +
+            `<b>Duração:</b> ${p.duracao}s<br>` +
+            `<b>Status:</b> ${p.suspeita ? "SUSPEITA" : "Válida"}`
+          )
+          .addTo(map);
+        });
+        if (pontos.length > 0) {
+          map.fitBounds(pontos.map(p => [p.lat, p.lng]), { padding: [30, 30] });
+        }
+      } catch (err) {
+        document.getElementById("status").textContent = "Aguardando primeira execução da Action.";
+      }
+    }
+    carregarDashboard();
+  </script>
+</body>
+</html>
