@@ -2,8 +2,8 @@
   "cliente": "Moriá Pesquisas",
   "municipio": "Duque Bacelar - MA",
   "resumo": {
-    "total_coletado": 24,
-    "entrevistas_validas": 24,
+    "total_coletado": 25,
+    "entrevistas_validas": 25,
     "entrevistas_suspeitas": 0,
     "taxa_validacao_pct": 100.0
   },
@@ -13,28 +13,28 @@
       "dados": [
         {
           "opcao": "Instagram/Facebook",
-          "qtd": 10,
-          "pct": 41.7
+          "qtd": 11,
+          "pct": 44.0
         },
         {
           "opcao": "Grupos de WhatsApp",
           "qtd": 6,
-          "pct": 25.0
+          "pct": 24.0
         },
         {
           "opcao": "Rádio",
           "qtd": 3,
-          "pct": 12.5
+          "pct": 12.0
         },
         {
           "opcao": "TV",
           "qtd": 3,
-          "pct": 12.5
+          "pct": 12.0
         },
         {
           "opcao": "Conversas de rua",
           "qtd": 2,
-          "pct": 8.3
+          "pct": 8.0
         }
       ]
     },
@@ -43,18 +43,18 @@
       "dados": [
         {
           "opcao": "Tanto faz",
-          "qtd": 12,
-          "pct": 50.0
+          "qtd": 13,
+          "pct": 52.0
         },
         {
           "opcao": "Uma mulher",
           "qtd": 7,
-          "pct": 29.2
+          "pct": 28.0
         },
         {
           "opcao": "Um homem",
           "qtd": 5,
-          "pct": 20.8
+          "pct": 20.0
         }
       ]
     },
@@ -64,27 +64,27 @@
         {
           "opcao": "Maísa Bularmaqui",
           "qtd": 8,
-          "pct": 33.3
+          "pct": 32.0
         },
         {
           "opcao": "Rakel Rego",
           "qtd": 6,
-          "pct": 25.0
+          "pct": 24.0
         },
         {
           "opcao": "Valdirene Bandeira",
-          "qtd": 4,
-          "pct": 16.7
+          "qtd": 5,
+          "pct": 20.0
         },
         {
           "opcao": "Vanessa Aguiar",
           "qtd": 4,
-          "pct": 16.7
+          "pct": 16.0
         },
         {
           "opcao": "Não sabe/Não Opina",
           "qtd": 2,
-          "pct": 8.3
+          "pct": 8.0
         }
       ]
     },
@@ -94,22 +94,22 @@
         {
           "opcao": "Ser honesto",
           "qtd": 11,
-          "pct": 45.8
+          "pct": 44.0
         },
         {
           "opcao": "Ser presente na cidade e no dia a dia",
           "qtd": 6,
-          "pct": 25.0
+          "pct": 24.0
         },
         {
           "opcao": "Ter experiência política",
           "qtd": 4,
-          "pct": 16.7
+          "pct": 16.0
         },
         {
           "opcao": "Ser filho de Duque Bacelar",
-          "qtd": 3,
-          "pct": 12.5
+          "qtd": 4,
+          "pct": 16.0
         }
       ]
     },
@@ -119,12 +119,12 @@
         {
           "opcao": "Boa",
           "qtd": 16,
-          "pct": 66.7
+          "pct": 64.0
         },
         {
           "opcao": "Ruim",
-          "qtd": 8,
-          "pct": 33.3
+          "qtd": 9,
+          "pct": 36.0
         }
       ]
     },
@@ -134,17 +134,17 @@
         {
           "opcao": "Sim",
           "qtd": 15,
-          "pct": 62.5
+          "pct": 60.0
         },
         {
           "opcao": "Não, quero mudança",
-          "qtd": 8,
-          "pct": 33.3
+          "qtd": 9,
+          "pct": 36.0
         },
         {
           "opcao": "Não sabe/Não Opina",
           "qtd": 1,
-          "pct": 4.2
+          "pct": 4.0
         }
       ]
     },
@@ -154,42 +154,42 @@
         {
           "opcao": "Rakel Rego",
           "qtd": 8,
-          "pct": 33.3
+          "pct": 32.0
         },
         {
           "opcao": "Fernando da Idalice",
           "qtd": 4,
-          "pct": 16.7
+          "pct": 16.0
         },
         {
           "opcao": "Léo Jaime",
           "qtd": 3,
-          "pct": 12.5
+          "pct": 12.0
         },
         {
           "opcao": "Vanessa Aguiar",
-          "qtd": 2,
-          "pct": 8.3
+          "qtd": 3,
+          "pct": 12.0
         },
         {
           "opcao": "Vinícius Alencar",
           "qtd": 2,
-          "pct": 8.3
+          "pct": 8.0
         },
         {
           "opcao": "Raimundinho",
           "qtd": 2,
-          "pct": 8.3
+          "pct": 8.0
         },
         {
           "opcao": "Valdirene Bandeira",
           "qtd": 2,
-          "pct": 8.3
+          "pct": 8.0
         },
         {
           "opcao": "Não sabe/Não Opina",
           "qtd": 1,
-          "pct": 4.2
+          "pct": 4.0
         }
       ]
     },
@@ -199,42 +199,42 @@
         {
           "opcao": "Vinícius Alencar",
           "qtd": 8,
-          "pct": 33.3
+          "pct": 32.0
         },
         {
           "opcao": "Léo Jaime",
-          "qtd": 4,
-          "pct": 16.7
+          "qtd": 5,
+          "pct": 20.0
         },
         {
           "opcao": "Raimundinho",
           "qtd": 3,
-          "pct": 12.5
+          "pct": 12.0
         },
         {
           "opcao": "Fernando da Idalice",
           "qtd": 3,
-          "pct": 12.5
+          "pct": 12.0
         },
         {
           "opcao": "Valdirene Bandeira",
           "qtd": 2,
-          "pct": 8.3
+          "pct": 8.0
         },
         {
           "opcao": "Rakel Rego",
           "qtd": 2,
-          "pct": 8.3
+          "pct": 8.0
         },
         {
           "opcao": "Vanessa Aguiar",
           "qtd": 1,
-          "pct": 4.2
+          "pct": 4.0
         },
         {
           "opcao": "Não sabe/Não Opina",
           "qtd": 1,
-          "pct": 4.2
+          "pct": 4.0
         }
       ]
     }
@@ -268,12 +268,16 @@
       {
         "texto": "Segurança",
         "qtd": 1
+      },
+      {
+        "texto": "saude",
+        "qtd": 1
       }
     ],
     "q8_espontanea": [
       {
         "texto": "Maísa Bularmaqui",
-        "qtd": 4
+        "qtd": 5
       },
       {
         "texto": "Rakel Rego",
@@ -954,6 +958,26 @@
       "duracao_segundos": "18",
       "gps_lat": "-41.574",
       "gps_lng": "-429.488"
+    },
+    {
+      "timestamp": "2026-12-31T00:56:56.956Z",
+      "pesquisador_id": "P-001",
+      "regiao": "Vargem Redonda",
+      "idade": "34",
+      "sexo": "Masculino",
+      "q1_comunicacao": "Instagram/Facebook",
+      "q2_preferencia_genero": "Tanto faz",
+      "q3_mulher_destaque": "Valdirene Bandeira",
+      "q4_virtude": "Ser filho de Duque Bacelar",
+      "q5_qualidade_vida": "Ruim",
+      "q6_continuidade": "Não, quero mudança",
+      "q7_problema": "saude",
+      "q8_espontanea": "Maísa Bularmaqui",
+      "voto_estimulado": "Vanessa Aguiar",
+      "rejeicao": "Léo Jaime",
+      "duracao_segundos": "37562",
+      "gps_lat": "-4.857.386",
+      "gps_lng": "-43.350.403"
     }
   ]
 }
